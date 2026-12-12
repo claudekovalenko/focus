@@ -7,6 +7,7 @@
   // Asked one at a time. "good" is the answer that keeps it a possible yes.
   const QUESTIONS = [
     { q: 'Does it serve one of my five?', a: ['Yes', 'No'], good: 0 },
+    { q: 'Does it fit the revival strategy, and my church?', a: ['Yes', 'No'], good: 0 },
     { q: 'Is this the Lord leading, or just pressure?', a: ['The Lord', 'Pressure'], good: 0 },
     { q: 'Would I still say yes if it were tomorrow?', a: ['Yes', 'No'], good: 0 },
     { q: 'Can I give it my best without losing time with God?', a: ['Yes', 'No'], good: 0 }
@@ -16,12 +17,16 @@
   const draft = () => ({
     v: 3,
     focus: ['Marriage', 'Revival community & leaders', 'The podcast', 'Get strong', 'Financial streams'],
+    strategy: 'Revival in LA, then America',
+    church: '',
     commitments: ['', '', '']
   });
 
   let state;
   try { state = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
   if (!state || state.v !== 3) state = draft();
+  if (state.strategy == null || state.strategy === 'Revival in LA, then an awakening across America') state.strategy = draft().strategy;
+  if (state.church == null) state.church = '';
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -31,6 +36,13 @@
     const used = state.commitments.filter(Boolean).length;
     app.innerHTML = `
       <h1>The Lord first.<br><span>Then only these.</span></h1>
+
+      <div class="over">
+        <label><span>Over it all: revival strategy</span>
+          <input class="t" data-one="strategy" value="${esc(state.strategy)}" placeholder="The revival strategy"></label>
+        <label><span>Plugged into</span>
+          <input class="t" data-one="church" value="${esc(state.church)}" placeholder="Which church?"></label>
+      </div>
 
       <ol>${state.focus.map((f, i) => `<li><input class="t" data-k="focus" data-i="${i}" value="${esc(f)}" aria-label="Focus ${i + 1}"></li>`).join('')}</ol>
 
@@ -72,7 +84,9 @@
   }
 
   app.addEventListener('input', e => {
-    const el = e.target; if (!el.dataset.k) return;
+    const el = e.target;
+    if (el.dataset.one) { state[el.dataset.one] = el.value; save(); return; }
+    if (!el.dataset.k) return;
     state[el.dataset.k][+el.dataset.i] = el.value; save();
   });
   app.addEventListener('change', e => { if (e.target.dataset.k === 'commitments') render(); });

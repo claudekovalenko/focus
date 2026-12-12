@@ -77,3 +77,9 @@ input.t:focus { outline: none; color: var(--warm); }
 .link { display: block; margin: .4rem auto 0; background: none; border: 0; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; }
 .toast { font-family: var(--sans); font-size: .95rem; text-align: center; }
 .count { color: var(--soft); font-size: .85rem; margin: 0 0 .3rem; }
+
+.over { margin: -.6rem 0 2.2rem; display: grid; gap: .2rem; }
+.over label { display: block; border-left: 3px solid var(--warm); padding: .15rem 0 .15rem .9rem; }
+.over label span { display: block; font-size: .8rem; color: var(--soft); }
+.over input.t { padding: .1rem 0 .4rem; font-size: 1.15rem; }
+.over label:first-child input.t { font-weight: 600; }
