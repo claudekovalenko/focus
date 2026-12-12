@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Focus</title>
+  <meta name="theme-color" content="#12110f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Focus">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="dot"></span>Focus</div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="now">Focus</button>
+      <button data-tab="no">Say no</button>
+      <button data-tab="plan">2027</button>
+    </nav>
+  </header>
+  <main id="app"></main>
+  <footer class="foot">
+    <span>Saved on this device.</span>
+    <button class="link" data-action="export">Export backup</button>
+    <label class="link">Import<input type="file" id="importFile" accept="application/json" hidden></label>
+    <button class="link danger" data-action="reset">Start over</button>
+  </footer>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+</body>
+</html>
