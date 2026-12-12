@@ -182,3 +182,13 @@ textarea {
 .card.first { border-color: var(--gold); background: linear-gradient(180deg, var(--gold-soft), var(--panel) 70%); }
 .card.first .item { padding-top: .2rem; }
 .dot-big { width: 22px; height: 22px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 5px var(--gold-soft); margin: .35rem .2rem 0; }
+
+.bullet { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); margin: .6rem 10px 0; }
+.head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.slots { display: flex; gap: 5px; }
+.slots i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--faint); }
+.slots i.on { background: var(--gold); border-color: var(--gold); }
+.red { color: var(--red); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.card.first h2 { margin: 0; }
+.lead { font-size: 1.25rem; font-weight: 650; line-height: 1.35; margin: .4rem 0 1.1rem; color: var(--gold); }
