@@ -35,24 +35,28 @@
   function render() {
     const used = state.commitments.filter(Boolean).length;
     app.innerHTML = `
+      <div class="top"><span class="mark"></span><span>${new Date().toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}</span></div>
       <h1>The Lord first.<br><span>Then only these.</span></h1>
 
       <div class="over">
-        <label><span>Over it all: revival strategy</span>
+        <label><span>Over it all</span>
           <input class="t" data-one="strategy" value="${esc(state.strategy)}" placeholder="The revival strategy"></label>
         <label><span>Plugged into</span>
           <input class="t" data-one="church" value="${esc(state.church)}" placeholder="Which church?"></label>
       </div>
 
-      <ol>${state.focus.map((f, i) => `<li><input class="t" data-k="focus" data-i="${i}" value="${esc(f)}" aria-label="Focus ${i + 1}"></li>`).join('')}</ol>
+      <h2 class="sec">My five</h2>
+      <ol>${state.focus.map((f, i) => `<li><span class="n">${i + 1}</span><input class="t" data-k="focus" data-i="${i}" value="${esc(f)}" aria-label="Focus ${i + 1}"></li>`).join('')}</ol>
 
-      <p class="label"><span>Commitments to people</span><span>${used} of ${state.commitments.length}</span></p>
-      <ul class="slots">${state.commitments.map((c, i) => `<li>
-        <button class="dot${c ? ' on' : ''}" data-done="${i}" aria-label="${c ? 'Done, free this up' : 'Open'}"></button>
+      <h2 class="sec">Commitments to people <span>${used} of ${state.commitments.length}</span></h2>
+      <ul class="slots">${state.commitments.map((c, i) => `<li class="${c ? 'on' : ''}">
+        <button class="dot" data-done="${i}" aria-label="${c ? 'Done, free this up' : 'Open'}"></button>
         <input class="t" data-k="commitments" data-i="${i}" value="${esc(c)}" placeholder="Open" aria-label="Commitment ${i + 1}">
       </li>`).join('')}</ul>
 
-      ${helper(used === state.commitments.length)}`;
+      ${helper(used === state.commitments.length)}
+
+      <p class="verse">“But seek first the kingdom of God and his righteousness, and all these things will be added to you.”<span>Matthew 6:33</span></p>`;
   }
 
   function helper(full) {
