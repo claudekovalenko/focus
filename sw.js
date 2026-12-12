@@ -1,5 +1,5 @@
 // Network first, so a new version shows on the next open; cache for offline.
-const CACHE = 'focus-v3';
+const CACHE = 'focus-v4';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icons/icon.svg'];
 
 self.addEventListener('install', (e) => {

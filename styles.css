@@ -64,3 +64,15 @@ input.t:focus { outline: none; color: var(--warm); }
   padding: 1rem 1.2rem; border-radius: 16px; font: 400 1.02rem/1.45 var(--serif); box-shadow: 0 12px 40px rgba(0,0,0,.35);
 }
 .toast small { display: block; font: 500 .8rem var(--sans); opacity: .6; margin-top: .4rem; }
+
+.panel { padding-top: .4rem; scroll-margin-bottom: 2rem; }
+.q { font: 600 1.6rem/1.15 var(--serif); margin: 0 0 .4rem; }
+.panel .sub { color: var(--soft); margin: 0 0 1rem; }
+.row { display: flex; gap: .6rem; margin: 1rem 0 .6rem; }
+.btn {
+  flex: 1; min-height: 52px; border-radius: 14px; border: 0; background: var(--warm); color: #2b0f06; font: 600 1.02rem var(--sans);
+}
+.btn.ghost { background: none; border: 1px solid var(--faint); color: var(--ink); }
+.words { font: 400 1.15rem/1.45 var(--serif); margin: 0; padding: 1rem 1.1rem; border-left: 3px solid var(--warm); background: rgba(244,239,230,.06); border-radius: 0 14px 14px 0; user-select: text; }
+.link { display: block; margin: .4rem auto 0; background: none; border: 0; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; }
+.toast { font-family: var(--sans); font-size: .95rem; text-align: center; }

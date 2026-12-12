@@ -1,6 +1,10 @@
 {
   const KEY = 'focus.v3';
-  const NO = 'I’m really glad you thought of me. I can’t commit to this right now, because I’m keeping my time for a few things God has me focused on. But I care about you, and I’d love to stay connected.';
+  const WORDS = {
+    no: 'I’m really glad you thought of me. I can’t commit to this right now, because I’m keeping my time for a few things God has me focused on. But I care about you, and I’d love to stay connected.',
+    later: 'I’d love to, but my plate is full right now. Could we come back to this in a few weeks?'
+  };
+  let step = '';   // '', 'ask', 'yes', 'no'
 
   const draft = () => ({
     v: 3,
@@ -29,13 +33,30 @@
         <input class="t" data-k="commitments" data-i="${i}" value="${esc(c)}" placeholder="Open" aria-label="Commitment ${i + 1}">
       </li>`).join('')}</ul>
 
-      <button class="no" id="no">Someone asked? Say no, warmly</button>
-      <p class="note">${used === state.commitments.length ? 'You’re full. Every new ask is a no.' : 'Not one of these? It’s a no.'}</p>`;
+      ${helper(used === state.commitments.length)}`;
+  }
+
+  function helper(full) {
+    const words = k => `<p class="words">“${esc(WORDS[k])}”</p>
+      <div class="row"><button class="btn" data-copy="${k}">Copy these words</button><button class="btn ghost" data-step="">Done</button></div>`;
+    if (step === 'ask') return `<div class="panel">
+      <p class="q">Does it serve one of my five?</p>
+      <div class="row"><button class="btn" data-step="yes">Yes</button><button class="btn" data-step="no">No</button></div>
+      <button class="link" data-step="">Never mind</button></div>`;
+    if (step === 'yes' && !full) return `<div class="panel">
+      <p class="q">Then it can be a yes.</p><p class="sub">Write it into an open slot above, so you can see what you’ve said yes to.</p>
+      <div class="row"><button class="btn ghost" data-step="">Done</button></div></div>`;
+    if (step === 'yes') return `<div class="panel">
+      <p class="q">It fits, but you’re full.</p><p class="sub">Finish one first, or ask them for later.</p>${words('later')}</div>`;
+    if (step === 'no') return `<div class="panel">
+      <p class="q">Then let it go, kindly.</p><p class="sub">Saying no to the ask isn’t saying no to the person.</p>${words('no')}</div>`;
+    return `<button class="no" data-step="ask">Someone asked for my time</button>
+      <p class="note">One question before I answer.</p>`;
   }
 
   function toast(html) {
     document.querySelector('.toast')?.remove();
-    const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = html;
+    const t = document.createElement('div'); t.className = 'toast'; t.textContent = html;
     document.body.appendChild(t); setTimeout(() => t.remove(), 6000);
   }
 
@@ -53,9 +74,11 @@
       else app.querySelector(`input[data-k="commitments"][data-i="${i}"]`).focus();
       return;
     }
-    if (e.target.closest('#no')) {
-      navigator.clipboard?.writeText(NO).catch(() => {});
-      toast(`“${esc(NO)}”<small>Copied. Paste it, and stay warm.</small>`);
+    const st = e.target.closest('[data-step]');
+    if (st) { step = st.dataset.step; render(); if (step) app.querySelector('.panel')?.scrollIntoView({ behavior: 'smooth', block: 'end' }); return; }
+    const cp = e.target.closest('[data-copy]');
+    if (cp) {
+      navigator.clipboard?.writeText(WORDS[cp.dataset.copy]).then(() => toast('Copied. Stay warm.'), () => toast('Press and hold the words to copy them.'));
     }
   });
 
