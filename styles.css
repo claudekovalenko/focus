@@ -76,3 +76,4 @@ input.t:focus { outline: none; color: var(--warm); }
 .words { font: 400 1.15rem/1.45 var(--serif); margin: 0; padding: 1rem 1.1rem; border-left: 3px solid var(--warm); background: rgba(244,239,230,.06); border-radius: 0 14px 14px 0; user-select: text; }
 .link { display: block; margin: .4rem auto 0; background: none; border: 0; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; }
 .toast { font-family: var(--sans); font-size: .95rem; text-align: center; }
+.count { color: var(--soft); font-size: .85rem; margin: 0 0 .3rem; }

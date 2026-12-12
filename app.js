@@ -4,7 +4,14 @@
     no: 'I’m really glad you thought of me. I can’t commit to this right now, because I’m keeping my time for a few things God has me focused on. But I care about you, and I’d love to stay connected.',
     later: 'I’d love to, but my plate is full right now. Could we come back to this in a few weeks?'
   };
-  let step = '';   // '', 'ask', 'yes', 'no'
+  // Asked one at a time. "good" is the answer that keeps it a possible yes.
+  const QUESTIONS = [
+    { q: 'Does it serve one of my five?', a: ['Yes', 'No'], good: 0 },
+    { q: 'Is this the Lord leading, or just pressure?', a: ['The Lord', 'Pressure'], good: 0 },
+    { q: 'Would I still say yes if it were tomorrow?', a: ['Yes', 'No'], good: 0 },
+    { q: 'Can I give it my best without losing time with God?', a: ['Yes', 'No'], good: 0 }
+  ];
+  let step = '';   // '', 'q0'…'q3', 'yes', 'no'
 
   const draft = () => ({
     v: 3,
@@ -39,19 +46,23 @@
   function helper(full) {
     const words = k => `<p class="words">“${esc(WORDS[k])}”</p>
       <div class="row"><button class="btn" data-copy="${k}">Copy these words</button><button class="btn ghost" data-step="">Done</button></div>`;
-    if (step === 'ask') return `<div class="panel">
-      <p class="q">Does it serve one of my five?</p>
-      <div class="row"><button class="btn" data-step="yes">Yes</button><button class="btn" data-step="no">No</button></div>
-      <button class="link" data-step="">Never mind</button></div>`;
+    if (step[0] === 'q') {
+      const i = +step.slice(1), Q = QUESTIONS[i];
+      return `<div class="panel">
+        <p class="count">${i + 1} of ${QUESTIONS.length}</p>
+        <p class="q">${esc(Q.q)}</p>
+        <div class="row">${Q.a.map((label, k) => `<button class="btn${k === Q.good ? '' : ' ghost'}" data-step="${k !== Q.good ? 'no' : i + 1 < QUESTIONS.length ? 'q' + (i + 1) : 'yes'}">${esc(label)}</button>`).join('')}</div>
+        <button class="link" data-step="">Never mind</button></div>`;
+    }
     if (step === 'yes' && !full) return `<div class="panel">
-      <p class="q">Then it can be a yes.</p><p class="sub">Write it into an open slot above, so you can see what you’ve said yes to.</p>
+      <p class="q">It can be a yes.</p><p class="sub">Write it into an open slot above, so you can see what you’ve said yes to.</p>
       <div class="row"><button class="btn ghost" data-step="">Done</button></div></div>`;
     if (step === 'yes') return `<div class="panel">
       <p class="q">It fits, but you’re full.</p><p class="sub">Finish one first, or ask them for later.</p>${words('later')}</div>`;
     if (step === 'no') return `<div class="panel">
       <p class="q">Then let it go, kindly.</p><p class="sub">Saying no to the ask isn’t saying no to the person.</p>${words('no')}</div>`;
-    return `<button class="no" data-step="ask">Someone asked for my time</button>
-      <p class="note">One question before I answer.</p>`;
+    return `<button class="no" data-step="q0">Someone asked for my time</button>
+      <p class="note">A few questions before I answer.</p>`;
   }
 
   function toast(html) {
