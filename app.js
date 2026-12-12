@@ -19,6 +19,8 @@
     focus: ['Marriage', 'Revival community & leaders', 'The podcast', 'Get strong', 'Financial streams'],
     strategy: 'Revival in LA, then America',
     church: '',
+    goals: [4, 8, 4, 4, 6],      // hours a week for each of the five
+    hours: {},                   // week (its Monday) -> hours logged per item
     commitments: ['', '', '']
   });
 
@@ -27,7 +29,17 @@
   if (!state || state.v !== 3) state = draft();
   if (state.strategy == null || state.strategy === 'Revival in LA, then an awakening across America') state.strategy = draft().strategy;
   if (state.church == null) state.church = '';
+  if (!Array.isArray(state.goals)) state.goals = draft().goals;
+  if (!state.hours) state.hours = {};
+
+  const pad = n => String(n).padStart(2, '0');
+  function weekKey() {
+    const d = new Date(); d.setDate(d.getDate() - (d.getDay() + 6) % 7);
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  const week = () => (state.hours[weekKey()] = state.hours[weekKey()] || []);
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+  const sum = a => a.reduce((t, x) => t + (+x || 0), 0);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   const app = document.getElementById('app');
@@ -44,7 +56,18 @@
           <input class="t" data-one="church" value="${esc(state.church)}" placeholder="Which church?"></label>
       </div>
 
-      <ol>${state.focus.map((f, i) => `<li><input class="t" data-k="focus" data-i="${i}" value="${esc(f)}" aria-label="Focus ${i + 1}"></li>`).join('')}</ol>
+      <p class="label"><span>Hours this week</span><span>${sum(week())} of ${sum(state.goals)}h</span></p>
+      <ol>${state.focus.map((f, i) => {
+        const h = week()[i] || 0, g = state.goals[i] || 0, pct = g ? Math.min(100, h / g * 100) : 0;
+        return `<li${g && h >= g ? ' class="met"' : ''}>
+          <input class="t" data-k="focus" data-i="${i}" value="${esc(f)}" aria-label="Focus ${i + 1}">
+          <span class="hrs">
+            <button class="step" data-h="${i}" data-d="-1" aria-label="Take off an hour"${h ? '' : ' disabled'}>−</button>
+            <span class="n"><b>${h}</b>/<input class="goal" type="number" min="0" max="80" inputmode="numeric" data-goal="${i}" value="${g}" aria-label="Weekly goal in hours">h</span>
+            <button class="step plus" data-h="${i}" data-d="1" aria-label="Add an hour">+</button>
+          </span>
+          <i class="bar" style="width:${pct}%"></i></li>`;
+      }).join('')}</ol>
 
       <p class="label"><span>Commitments to people</span><span>${used} of ${state.commitments.length}</span></p>
       <ul class="slots">${state.commitments.map((c, i) => `<li>
@@ -86,10 +109,11 @@
   app.addEventListener('input', e => {
     const el = e.target;
     if (el.dataset.one) { state[el.dataset.one] = el.value; save(); return; }
+    if (el.dataset.goal) { state.goals[+el.dataset.goal] = Math.max(0, Math.min(80, +el.value || 0)); save(); return; }
     if (!el.dataset.k) return;
     state[el.dataset.k][+el.dataset.i] = el.value; save();
   });
-  app.addEventListener('change', e => { if (e.target.dataset.k === 'commitments') render(); });
+  app.addEventListener('change', e => { if (e.target.dataset.k === 'commitments' || e.target.dataset.goal) render(); });
   app.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) e.target.blur(); });
   app.addEventListener('click', e => {
     const d = e.target.closest('[data-done]');
@@ -97,6 +121,12 @@
       const i = +d.dataset.done;
       if (state.commitments[i]) { state.commitments[i] = ''; save(); render(); }
       else app.querySelector(`input[data-k="commitments"][data-i="${i}"]`).focus();
+      return;
+    }
+    const hb = e.target.closest('[data-h]');
+    if (hb) {
+      const w = week(), i = +hb.dataset.h;
+      w[i] = Math.max(0, (w[i] || 0) + +hb.dataset.d); save(); render();
       return;
     }
     const st = e.target.closest('[data-step]');

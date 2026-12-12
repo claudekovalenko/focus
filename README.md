@@ -5,6 +5,9 @@ hangouts, while staying warm toward people.
 
 - **The Lord first. Then only these:** marriage, revival community & leaders,
   the podcast, getting strong, financial streams. Tap a line to change it.
+- **Hours this week:** each of the five has a weekly goal (tap the number to
+  change it). Tap **+** for every hour you give it, **−** to undo. A line under
+  each fills as you go, and it all starts fresh every Monday.
 - **Over it all: the revival strategy**, and **the church I'm plugged into**.
   Tap either to write it.
 - **Commitments to people:** three slots. Write one in to fill it; tap its dot
