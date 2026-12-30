@@ -3,7 +3,7 @@
 One quiet screen to stay locked in and not get pulled into random outings and
 hangouts, while staying warm toward people.
 
-- **The Lord first. Then only these:** marriage, revival community & leaders,
+- **The Lord first. Then only these:** marriage & family, revival community & leaders,
   the podcast, getting strong, financial streams. Tap a line to change it.
 - **Over it all: the revival strategy**, and **the church I'm plugged into**.
   Tap either to write it.

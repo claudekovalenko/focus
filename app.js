@@ -16,7 +16,7 @@
 
   const draft = () => ({
     v: 3,
-    focus: ['Marriage', 'Revival community & leaders', 'The podcast', 'Get strong', 'Financial streams'],
+    focus: ['Marriage & family', 'Revival community & leaders', 'The podcast', 'Get strong', 'Financial streams'],
     strategy: 'Revival in LA, then America',
     church: '',
     commitments: ['', '', '']
@@ -27,6 +27,7 @@
   if (!state || state.v !== 3) state = draft();
   if (state.strategy == null || state.strategy === 'Revival in LA, then an awakening across America') state.strategy = draft().strategy;
   if (state.church == null) state.church = '';
+  if (state.focus[0] === 'Marriage') state.focus[0] = 'Marriage & family';
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
